@@ -1,0 +1,8 @@
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+playwright==1.66.0
+mcp==1.30.0
+boto3==1.44.23
+psycopg[binary]==3.3.10
+claude-agent-sdk==0.2.193

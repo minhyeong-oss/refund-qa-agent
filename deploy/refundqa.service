@@ -1,0 +1,21 @@
+[Unit]
+Description=Refund QA workbench
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=refundqa
+Group=refundqa
+WorkingDirectory=/opt/refund-qa
+StateDirectory=refund-qa
+Environment=REFUND_DATA_DIR=/var/lib/refund-qa
+Environment=REFUND_INTERNAL_ORIGIN=http://127.0.0.1:8765
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/refund-qa/browsers
+EnvironmentFile=/etc/refundqa.env
+ExecStart=/opt/refund-qa/.venv/bin/python -m uvicorn refundqa.app:app --host 127.0.0.1 --port 8765 --workers 1 --no-access-log
+Restart=on-failure
+RestartSec=4
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

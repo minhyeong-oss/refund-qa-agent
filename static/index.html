@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>환불 검증실</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#workspace">검사표 작성으로 건너뛰기</a>
+  <header class="appbar">
+    <div class="site-width bar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span>환불 검증실</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#scenes">검사 장면</a>
+        <a href="#workspace" class="nav-work">작업 공간</a>
+        <a href="#history">검사 이력</a>
+      </nav>
+      <div class="bar-end">
+        <span class="environment" id="env">환경 확인 중</span>
+        <a class="button compact dark" href="#workspace">검사 시작 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero site-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">환불 화면,<br><span class="highlight">기준</span>과 맞나요?</h1>
+        <p>QA가 승인한 기준과 고객이 보는 화면을 나란히 놓고,<br class="wide-break"> 환불 응답과 거래 건수까지 확인하세요.</p>
+        <div class="hero-actions">
+          <a class="button primary hero-primary" href="#workspace">검사표 작성하기 <span aria-hidden="true">→</span></a>
+          <a class="text-action" href="#scenes">검사 장면 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="photo-mount">
+          <img class="hero-photo" src="/assets/photos/payment-counter.webp"
+               srcset="/assets/photos/payment-counter-small.webp 740w, /assets/photos/payment-counter.webp 1400w"
+               sizes="(max-width: 760px) 92vw, (max-width: 1380px) 49vw, 622px"
+               width="1400" height="933" fetchpriority="high"
+               alt="매장 직원이 든 결제 단말기에 손님이 카드를 대는 모습">
+        </div>
+        <button class="receipt-note" type="button" data-example="한도 초과" aria-label="한도 초과 예시로 검사표 작성">
+          <span class="receipt-heading">한도 초과 예시 <span aria-hidden="true">↗</span></span>
+          <span class="receipt-row"><span>환불 가능액</span><strong>5,000원</strong></span>
+          <span class="receipt-row"><span>요청 금액</span><strong>8,000원</strong></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="scenes site-width" id="scenes" aria-labelledby="scenes-title">
+      <div class="section-heading">
+        <h2 id="scenes-title">검사 장면</h2>
+        <a class="section-link" href="#workspace">보고 직접 입력 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="scenario-grid">
+        <button class="scenario limit" type="button" data-example="한도 초과" aria-label="한도 초과">
+          <span class="scenario-copy"><strong>한도 초과</strong><span>가능액보다 큰 금액을 <br>요청했을 때</span></span>
+          <span class="scenario-image"><img src="/assets/photos/calculator.webp" alt="" width="520" height="347"></span>
+        </button>
+        <button class="scenario duplicate" type="button" data-example="중복 환불" aria-label="중복 환불">
+          <span class="scenario-copy"><strong>중복 환불</strong><span>같은 주문을 두 번 <br>환불했을 때</span></span>
+          <span class="scenario-image"><img src="/assets/photos/receipt.webp" alt="" width="520" height="347"></span>
+        </button>
+        <button class="scenario expiry" type="button" data-example="기간 만료" aria-label="기간 만료">
+          <span class="scenario-copy"><strong>기간 만료</strong><span>마지막 허용일과 <br>그다음 날을 비교할 때</span></span>
+          <span class="scenario-image"><img src="/assets/photos/calendar.webp" alt="" width="520" height="347"></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="work-surface">
+      <div class="site-width">
+        <section class="work-area" id="workspace" aria-labelledby="work-title">
+          <div class="section-heading"><h2 id="work-title">작업 공간</h2></div>
+          <div class="work-grid">
+            <div class="primary-col">
+              <section class="editor" aria-labelledby="compose-title">
+                <div class="section-top">
+                  <h3 id="compose-title">검사표 작성</h3>
+                  <button class="link-btn" type="button" id="notion" hidden>Notion에서 불러오기</button>
+                </div>
+                <form id="compose">
+                  <label for="report">업무 보고</label>
+                  <textarea id="report" rows="3" maxlength="5000" required placeholder="어떤 환불 동작을 수정했나요?"></textarea>
+                  <div class="compose-actions">
+                    <button class="primary" id="generate">검사표 생성</button>
+                    <button class="quiet-action" type="button" data-example="조건 충돌" aria-label="조건 충돌">조건 충돌 예시 <span aria-hidden="true">↗</span></button>
+                  </div>
+                </form>
+                <div id="question" class="notice" role="status" hidden></div>
+              </section>
+              <section id="detail" class="detail-panel" hidden aria-label="선택한 검사표"></section>
+            </div>
+            <aside class="settings" aria-labelledby="settings-title">
+              <h3 id="settings-title">실행 환경</h3>
+              <dl class="facts">
+                <div><dt>승인 기준</dt><dd id="source">—</dd></div>
+                <div><dt>검사표 생성</dt><dd id="planner">—</dd></div>
+                <div><dt>결과 저장</dt><dd id="database">—</dd></div>
+              </dl>
+              <label for="revision">기간 만료 기준</label>
+              <select id="revision">
+                <option value="R1">R1 · 결제 후 7일까지</option>
+                <option value="R2">R2 · 결제 후 14일까지</option>
+              </select>
+              <label for="reviewer">QA 확인자</label>
+              <input id="reviewer" maxlength="60" autocomplete="off" placeholder="승인 이력에 남길 이름">
+            </aside>
+          </div>
+        </section>
+        <section class="history" id="history" aria-labelledby="history-title">
+          <div class="section-heading"><h2 id="history-title">검사 이력</h2>
+            <button class="link-btn" id="refresh" type="button">새로고침 <span aria-hidden="true">↻</span></button>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-width page-footer">
+    <a class="footer-brand" href="#top"><span class="brand-mark mini" aria-hidden="true"><i></i></span>환불 검증실</a>
+    <details class="credits">
+      <summary>사진 출처</summary>
+      <ul>
+        <li><a href="https://www.pexels.com/photo/close-up-of-paying-with-card-4393427/">결제 사진 · Norma Mortenson</a></li>
+        <li><a href="https://www.pexels.com/photo/calculator-with-pen-5412200/">계산기 · kaboompics</a></li>
+        <li><a href="https://www.pexels.com/photo/person-holding-a-device-printing-receipt-3570238/">영수증 · Hook Tell</a></li>
+        <li><a href="https://www.pexels.com/photo/close-up-of-september-desk-calendar-page-29509518/">달력 · Matheus Bertelli</a></li>
+        <li><a href="https://www.pexels.com/license/">Pexels 이용 조건</a></li>
+      </ul>
+    </details>
+  </footer>
+  <p id="feedback" class="feedback" role="status" hidden></p>
+</body>
+</html>
